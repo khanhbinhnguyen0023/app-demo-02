@@ -974,5 +974,12 @@ function OpenAuthDialog() {
         document.body.appendChild(script);
     </script>
     <script src="./asmr-mukbang-unlock.user.js"></script>
+    <script>
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
 </body>
 </html>
